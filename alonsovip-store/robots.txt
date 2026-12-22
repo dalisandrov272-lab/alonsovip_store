@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# CAMBIAR: reemplazá "www.tudominio.com.ar" por el dominio real
+Sitemap: https://www.tudominio.com.ar/sitemap.xml
