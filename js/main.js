@@ -82,10 +82,14 @@ document.querySelectorAll('.tarjeta-producto').forEach((tarjeta) => {
       });
       imgFrente.src = variante.frente;
       imgFrente.alt = `${tarjeta.dataset.nombre} color ${variante.color.toLowerCase()}`;
-      if (imgEspalda && variante.espalda) {
+      const tieneEspalda = Boolean(imgEspalda && variante.espalda);
+      if (tieneEspalda) {
         imgEspalda.src = variante.espalda;
         imgEspalda.alt = `${tarjeta.dataset.nombre} color ${variante.color.toLowerCase()}, vista de espalda`;
       }
+      tarjeta.classList.toggle('tarjeta-producto--con-espalda', tieneEspalda);
+      if (!tieneEspalda) tarjeta.classList.remove('mostrar-espalda');
+      if (botonGirar) botonGirar.hidden = !tieneEspalda;
       colorActual.textContent = variante.color;
       botonConsultar.href = linkWhatsapp(mensajeProducto(tarjeta.dataset.nombre, variante.color));
     });
